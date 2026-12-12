@@ -9,7 +9,7 @@ function createWindow() {
     height: 820,
     minWidth: 960,
     minHeight: 640,
-    title: "SaathSun — Listen Together",
+    title: "AuraTune — Listen Together",
     backgroundColor: "#05070d",
     autoHideMenuBar: true,
     icon: path.join(__dirname, "icon.png"),

@@ -1,4 +1,4 @@
-name: Build SaathSun Phone APK & PC App
+name: Build AuraTune Phone APK & PC App
 
 on:
   push:
@@ -30,13 +30,13 @@ jobs:
         run: gradle assembleDebug --stacktrace
 
       - name: Rename Phone APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk SaathSun-Phone.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk AuraTune-Phone.apk
 
       - name: Upload Phone APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SaathSun-Phone-APK
-          path: SaathSun-Phone.apk
+          name: AuraTune-Phone-APK
+          path: AuraTune-Phone.apk
 
   build-windows:
     runs-on: windows-latest
@@ -59,8 +59,8 @@ jobs:
       - name: Upload PC App Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SaathSun-PC-EXE
-          path: desktop/dist/SaathSun-PC.exe
+          name: AuraTune-PC-EXE
+          path: desktop/dist/AuraTune-PC.exe
 
   release:
     needs: [ build-android, build-windows ]
@@ -69,24 +69,24 @@ jobs:
       - name: Download Phone APK
         uses: actions/download-artifact@v4
         with:
-          name: SaathSun-Phone-APK
+          name: AuraTune-Phone-APK
 
       - name: Download PC App
         uses: actions/download-artifact@v4
         with:
-          name: SaathSun-PC-EXE
+          name: AuraTune-PC-EXE
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: SaathSun Apps v1.0.0 (Phone APK + PC EXE)
+          tag_name: v1.0.1
+          name: AuraTune Apps v1.0.1 (Phone APK + PC EXE)
           body: |
-            ### SaathSun v1.0.0
-            - **Phone (`SaathSun-Phone.apk`)**: Android app with mobile layout, Google Sign-In, Guest Mode, MongoDB sync, and live Heroku music streaming.
-            - **PC (`SaathSun-PC.exe`)**: Portable Windows desktop app with the PC Playing Card, left sidebar layout, and Google Sign-In.
+            ### AuraTune v1.0.1
+            - **Phone (`AuraTune-Phone.apk`)**: Android app with mobile layout, Google Sign-In, Guest Mode, MongoDB sync, and live Heroku music streaming.
+            - **PC (`AuraTune-PC.exe`)**: Portable Windows desktop app with the PC Playing Card, left sidebar layout, and Google Sign-In.
           files: |
-            SaathSun-Phone.apk
-            SaathSun-PC.exe
+            AuraTune-Phone.apk
+            AuraTune-PC.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

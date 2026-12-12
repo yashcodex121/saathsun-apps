@@ -1,7 +1,7 @@
 {
-  "name": "saathsun-desktop",
-  "version": "1.0.0",
-  "description": "SaathSun — Listen Together Desktop App",
+  "name": "auratune-desktop",
+  "version": "1.0.1",
+  "description": "AuraTune — Listen Together Desktop App",
   "main": "main.js",
   "scripts": {
     "start": "electron ."
@@ -12,7 +12,7 @@
   },
   "build": {
     "appId": "app.vercel.sathsun.desktop",
-    "productName": "SaathSun",
+    "productName": "AuraTune",
     "win": {
       "target": [
         {
@@ -21,7 +21,7 @@
         }
       ],
       "icon": "icon.png",
-      "artifactName": "SaathSun-PC.exe"
+      "artifactName": "AuraTune-PC.exe"
     }
   }
 }
