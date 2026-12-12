@@ -1,0 +1,27 @@
+{
+  "name": "saathsun-desktop",
+  "version": "1.0.0",
+  "description": "SaathSun — Listen Together Desktop App",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "app.vercel.sathsun.desktop",
+    "productName": "SaathSun",
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "icon.png",
+      "artifactName": "SaathSun-PC.exe"
+    }
+  }
+}

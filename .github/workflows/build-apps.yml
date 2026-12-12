@@ -1,0 +1,92 @@
+name: Build SaathSun Phone APK & PC App
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.6'
+
+      - name: Build Phone APK
+        working-directory: android
+        run: gradle assembleDebug --stacktrace
+
+      - name: Rename Phone APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk SaathSun-Phone.apk
+
+      - name: Upload Phone APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SaathSun-Phone-APK
+          path: SaathSun-Phone.apk
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Desktop Dependencies
+        working-directory: desktop
+        run: npm install
+
+      - name: Build Windows PC App (.exe)
+        working-directory: desktop
+        run: npx electron-builder --win portable
+
+      - name: Upload PC App Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SaathSun-PC-EXE
+          path: desktop/dist/SaathSun-PC.exe
+
+  release:
+    needs: [ build-android, build-windows ]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Phone APK
+        uses: actions/download-artifact@v4
+        with:
+          name: SaathSun-Phone-APK
+
+      - name: Download PC App
+        uses: actions/download-artifact@v4
+        with:
+          name: SaathSun-PC-EXE
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: SaathSun Apps v1.0.0 (Phone APK + PC EXE)
+          body: |
+            ### SaathSun v1.0.0
+            - **Phone (`SaathSun-Phone.apk`)**: Android app with mobile layout, Google Sign-In, Guest Mode, MongoDB sync, and live Heroku music streaming.
+            - **PC (`SaathSun-PC.exe`)**: Portable Windows desktop app with the PC Playing Card, left sidebar layout, and Google Sign-In.
+          files: |
+            SaathSun-Phone.apk
+            SaathSun-PC.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
